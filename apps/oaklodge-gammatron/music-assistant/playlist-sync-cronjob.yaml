@@ -14,7 +14,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: playlist-sync
-              image: ghcr.io/garvbox/ma-automation:v0.1.0
+              image: ghcr.io/garvbox/ma-automation:v0.1.1
               args: ["playlist-sync"]
               env:
                 - name: MA_URL
