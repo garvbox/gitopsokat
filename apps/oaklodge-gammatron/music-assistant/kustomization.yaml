@@ -4,5 +4,7 @@ kind: Kustomization
 resources:
   - ../../base/music-assistant.yaml
   - ./pvc.yaml
+  - ./automation-secret.yaml
+  - ./playlist-sync-cronjob.yaml
 patchesStrategicMerge:
   - patch.yaml

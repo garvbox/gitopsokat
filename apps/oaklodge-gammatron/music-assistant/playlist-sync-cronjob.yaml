@@ -1,0 +1,30 @@
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: music-assistant-playlist-sync
+  namespace: default
+spec:
+  schedule: "*/15 * * * *"
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: playlist-sync
+              image: ghcr.io/garvbox/ma-automation:v0.1.0
+              args: ["playlist-sync"]
+              env:
+                - name: MA_URL
+                  value: http://music-assistant.default.svc.cluster.local:8095
+                - name: MA_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: music-assistant-automation-secret
+                      key: ma-token
+                - name: PLAYLIST_NAME
+                  value: Podcast Queue
+                - name: DRY_RUN
+                  value: "true"
