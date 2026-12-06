@@ -27,4 +27,4 @@ spec:
                 - name: PLAYLIST_NAME
                   value: Podcast Queue
                 - name: DRY_RUN
-                  value: "true"
+                  value: "false"
