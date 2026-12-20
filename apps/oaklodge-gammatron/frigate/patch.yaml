@@ -11,11 +11,6 @@ spec:
         replicas: 1
         containers:
           main:
-            resources:
-              requests:
-                gpu.intel.com/i915: 1
-              limits:
-                gpu.intel.com/i915: 1
             env:
               PLUS_API_KEY:
                 valueFrom:
@@ -26,7 +21,6 @@ spec:
       securityContext:
         supplementalGroups: [44, 109]
       nodeSelector:
-        intel.feature.node.kubernetes.io/gpu: "true"
         kubernetes.io/hostname: gammatron
     service:
       main:
@@ -45,3 +39,9 @@ spec:
         type: null
         accessMode: null
         size: null
+      dri:
+        type: hostPath
+        hostPath: /dev/dri
+        hostPathType: Directory
+        globalMounts:
+          - path: /dev/dri

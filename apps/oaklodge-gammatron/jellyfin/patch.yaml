@@ -6,18 +6,9 @@ metadata:
   namespace: default
 spec:
   values:
-    controllers:
-      main:
-        containers:
-          main:
-            resources:
-              requests:
-                gpu.intel.com/i915: 1
-              limits:
-                gpu.intel.com/i915: 1
     defaultPodOptions:
       nodeSelector:
-        intel.feature.node.kubernetes.io/gpu: "true"
+        kubernetes.io/hostname: gammatron
       securityContext:
         supplementalGroups: [44, 109]
     persistence:
@@ -28,6 +19,12 @@ spec:
         size: null
       videos:
         existingClaim: videos-pvc
+      dri:
+        type: hostPath
+        hostPath: /dev/dri
+        hostPathType: Directory
+        globalMounts:
+          - path: /dev/dri
     service:
       main:
         type: LoadBalancer
