@@ -12,7 +12,8 @@ spec:
           traefik.ingress.kubernetes.io/router.middlewares: default-whitelist@kubernetescrd
     persistence:
       config:
-        existingClaim: prowlarr-config
-        type: null
+        type: hostPath
+        hostPath: ${host_path_base}/prowlarr/config
+        hostPathType: Directory
         accessMode: null
         size: null
