@@ -6,5 +6,4 @@ resources:
   - coredns
   - ext-dns
   - traefik
-  - node-feature-discovery
   - discord-notifications
