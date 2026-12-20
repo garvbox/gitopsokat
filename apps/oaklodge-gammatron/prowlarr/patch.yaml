@@ -15,5 +15,7 @@ spec:
         type: hostPath
         hostPath: ${host_path_base}/prowlarr/config
         hostPathType: Directory
+        globalMounts:
+          - path: /config
         accessMode: null
         size: null
