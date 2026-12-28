@@ -20,8 +20,13 @@ spec:
         annotations:
           metallb.universe.tf/loadBalancerIPs: ${metallb_ip_homeassistant}
     ingress:
+      main:
+        annotations:
+          traefik.ingress.kubernetes.io/router.entrypoints: websecure,public
       alias:
         className: traefik
+        annotations:
+          traefik.ingress.kubernetes.io/router.entrypoints: websecure,public
         hosts:
           - host: home-assistant.${cluster_ext_domain}
             paths:
