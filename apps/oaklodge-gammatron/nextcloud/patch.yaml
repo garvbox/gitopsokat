@@ -35,3 +35,4 @@ spec:
     ingress:
       annotations:
         hajimari.io/icon: simple-icons:nextcloud
+        traefik.ingress.kubernetes.io/router.entrypoints: websecure,public

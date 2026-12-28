@@ -8,3 +8,5 @@ resources:
   # Certs disabled for now until cutover
   - ./cert-manager
   - ../extras/cloudnative-pg-operator
+patchesStrategicMerge:
+  - ./traefik-patch.yaml
