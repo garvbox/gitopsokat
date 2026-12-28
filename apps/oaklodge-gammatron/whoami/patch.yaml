@@ -6,6 +6,10 @@ metadata:
   namespace: default
 spec:
   values:
+    ingress:
+      main:
+        annotations:
+          traefik.ingress.kubernetes.io/router.middlewares: default-whitelist@kubernetescrd
     controllers:
       main:
         replicas: 1
